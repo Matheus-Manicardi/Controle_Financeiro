@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Controle Financeiro
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>
+            Controle Financeiro
+        </h1>
+
+        <!-- DASHBOARD -->
+
+        <section class="dashboard">
+
+            <div class="card">
+
+                <h3>Saldo Atual</h3>
+
+                <p id="saldoDashboard">
+                    R$ 0,00
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Entradas</h3>
+
+                <p id="entradasDashboard">
+                    R$ 0,00
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Saídas</h3>
+
+                <p id="saidasDashboard">
+                    R$ 0,00
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ABAS -->
+
+        <div class="abas">
+
+            <button onclick="mostrarAba('contas')">
+                Contas a Pagar
+            </button>
+
+            <button onclick="mostrarAba('fluxo')">
+                Fluxo de Caixa
+            </button>
+
+        </div>
+
+        <!-- CONTAS -->
+
+        <section id="contas">
+
+            <h2>
+                Contas a Pagar
+            </h2>
+
+            <select
+                id="mesSelecionado"
+                onchange="atualizarContas()">
+
+                <option value="06/26">06/26</option>
+                <option value="07/26">07/26</option>
+                <option value="08/26">08/26</option>
+                <option value="09/26">09/26</option>
+                <option value="10/26">10/26</option>
+                <option value="11/26">11/26</option>
+
+            </select>
+
+            <input
+                type="text"
+                id="descricaoConta"
+                placeholder="Descrição">
+
+            <input
+                type="number"
+                id="valorConta"
+                placeholder="Valor">
+
+            <button onclick="adicionarConta()">
+                Adicionar
+            </button>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Descrição</th>
+                        <th>Valor</th>
+                        <th>Pago</th>
+                        <th>Ações</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="listaContas">
+
+                </tbody>
+
+            </table>
+
+            <div class="resumo">
+
+                <h3 id="totalContas">
+                    Total: R$ 0,00
+                </h3>
+
+                <h3 id="totalPago">
+                    Pago: R$ 0,00
+                </h3>
+
+                <h3 id="totalPendente">
+                    Pendente: R$ 0,00
+                </h3>
+
+            </div>
+
+        </section>
+
+        <!-- FLUXO -->
+
+        <section
+            id="fluxo"
+            style="display:none">
+
+            <h2>
+                Entradas e Saídas
+            </h2>
+
+            <select id="tipoMovimento">
+
+                <option value="entrada">
+                    Entrada
+                </option>
+
+                <option value="saida">
+                    Saída
+                </option>
+
+            </select>
+
+            <input
+                type="text"
+                id="descricaoMovimento"
+                placeholder="Descrição">
+
+            <input
+                type="number"
+                id="valorMovimento"
+                placeholder="Valor">
+
+            <button onclick="adicionarMovimento()">
+                Adicionar
+            </button>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Tipo</th>
+                        <th>Descrição</th>
+                        <th>Valor</th>
+                        <th>Ações</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="listaFluxo">
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <button
+            class="btnLimpar"
+            onclick="limparDados()">
+
+            Limpar Todos os Dados
+
+        </button>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
